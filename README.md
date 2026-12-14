@@ -7,9 +7,13 @@
 
 Assistant vocal en français qui tourne entièrement sur mon PC : la reconnaissance vocale (Whisper), le modèle de langage (Gemma) et la synthèse vocale (Piper) s'exécutent en local, sans service d'IA dans le cloud. Whisper et Gemma tournent sur la carte graphique. En fonctionnement, seules la recherche web et la météo sortent sur Internet (en dehors du téléchargement initial des images et des modèles).
 
-Projet personnel réalisé pendant ma reconversion vers l'administration systèmes et réseaux (TSSR), pour pratiquer Docker, le réseau et le diagnostic de performance.
+Projet personnel réalisé pendant ma reconversion, pour pratiquer Docker, le réseau et le diagnostic de performance.
 
-<!-- Démo à ajouter ici : GIF ou vidéo de 10 à 20 secondes (touche, question, réponse vocale) -->
+## Démo (activer le son)
+
+Question météo posée au micro, de la touche jusqu'à la réponse vocale, en temps réel.
+
+https://github.com/user-attachments/assets/bcede449-7582-4c96-8fe8-53d374d21f88
 
 ## En bref
 
@@ -178,15 +182,10 @@ jarvis/
     └── jarvis-stop.bat
 ```
 
-## Pistes d'amélioration
-
-- Mémoire de conversation entre deux questions
-- Mot d'éveil (« Jarvis ») à la place de la touche
-- Voix de synthèse plus naturelle
 
 ## Auteur
 
-**Thomas Besnard**, en reconversion vers l'administration systèmes et réseaux. Ancien militaire, puis 8 ans en maintenance industrielle. Titre professionnel TIP obtenu, stage DevOps chez Carrefour SI.
+**Thomas Besnard**, en reconversion vers les systèmes et réseaux. Ancien militaire, puis 8 ans en maintenance industrielle. Titre professionnel TIP obtenu, stage DevOps chez Carrefour SI.
 
 En recherche d'alternance TSSR (formation à distance avec l'ENI), Strasbourg, Haguenau et environs : [LinkedIn](https://www.linkedin.com/in/besnard-thomas).
 
