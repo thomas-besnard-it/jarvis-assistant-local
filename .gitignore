@@ -1,0 +1,7 @@
+.env
+searxng/settings.yml
+models/
+*.bak
+.venv/
+__pycache__/
+*.log

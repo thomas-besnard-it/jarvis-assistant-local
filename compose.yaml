@@ -1,0 +1,68 @@
+services:
+  llm:
+    image: ghcr.io/ggml-org/llama.cpp:server-cuda13
+    container_name: jarvis-llm
+    ports:
+      - "127.0.0.1:8080:8080"
+    env_file: .env
+    environment:
+      - LLAMA_CACHE=/models
+    volumes:
+      - ./models:/models
+    command: >
+      -hf unsloth/gemma-4-12B-it-qat-GGUF:UD-Q4_K_XL
+      --host 0.0.0.0 --port 8080
+      -ngl 99 -c 16384 -np 1 --reasoning-budget 0 --no-mmproj
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  voice:
+    image: ghcr.io/speaches-ai/speaches:latest-cuda
+    container_name: jarvis-voice
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - HF_HUB_DISABLE_TELEMETRY=1
+      - GRADIO_ANALYTICS_ENABLED=False
+    volumes:
+      - hf-hub-cache:/home/ubuntu/.cache/huggingface/hub
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  searxng:
+    image: searxng/searxng:latest
+    container_name: jarvis-search
+    ports:
+      - "127.0.0.1:8888:8080"
+    volumes:
+      - ./searxng:/etc/searxng:rw
+
+  webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: jarvis-webui
+    ports:
+      - "127.0.0.1:3000:8080"
+    environment:
+      - OPENAI_API_BASE_URL=http://llm:8080/v1
+      - OPENAI_API_KEY=${LLAMA_API_KEY}
+    volumes:
+      - webui-data:/app/backend/data
+    depends_on:
+      - llm
+      - voice
+      - searxng
+
+volumes:
+  hf-hub-cache:
+    external: true
+  webui-data:
