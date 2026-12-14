@@ -18,27 +18,40 @@ Une interface web (Open WebUI) permet aussi le chat texte et l'appel vocal dans 
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph PC["PC Windows 11 (RTX 5070 Ti 16 Go)"]
-        SD["Stream Deck"] --> PY["jarvis.py<br/>Python"]
-        NAV["Navigateur"]
+        direction TB
+        subgraph WIN["Côté Windows"]
+            direction LR
+            SD["Stream Deck"] --> PY["jarvis.py<br/>Python"]
+            NAV["Navigateur"]
+        end
         subgraph DOCKER["Docker Desktop (backend WSL2)"]
-            WEBUI["jarvis-webui<br/>Open WebUI"]
+            direction LR
             VOICE["jarvis-voice<br/>Speaches : Whisper + Piper<br/>GPU"]
             LLM["jarvis-llm<br/>llama.cpp + Gemma 4 12B<br/>GPU"]
             SEARCH["jarvis-search<br/>SearXNG"]
+            WEBUI["jarvis-webui<br/>Open WebUI"]
         end
     end
-    NAV -- "127.0.0.1:3000" --> WEBUI
-    PY -- "127.0.0.1:8000" --> VOICE
-    PY -- "127.0.0.1:8080" --> LLM
-    PY -- "127.0.0.1:8888" --> SEARCH
-    WEBUI --> VOICE
-    WEBUI --> LLM
-    WEBUI --> SEARCH
-    SEARCH -- "HTTPS" --> WEB(("Moteurs de<br/>recherche"))
-    PY -- "HTTPS" --> METEO(("Open-Meteo"))
+    subgraph NET["Internet"]
+        direction LR
+        METEO(("Open-Meteo"))
+        WEB(("Moteurs de<br/>recherche"))
+    end
+
+    PY -- ":8000" --> VOICE
+    PY -- ":8080" --> LLM
+    PY -- ":8888" --> SEARCH
+    NAV -- ":3000" --> WEBUI
+    WEBUI -. réseau interne .-> LLM
+    WEBUI -.-> VOICE
+    WEBUI -.-> SEARCH
+    PY -- "HTTPS" --> METEO
+    SEARCH -- "HTTPS" --> WEB
 ```
+
+Traits pleins : ports publiés sur `127.0.0.1`. Pointillés : réseau interne de Docker Compose.
 
 | Conteneur | Logiciel | Rôle | Port publié |
 |---|---|---|---|
