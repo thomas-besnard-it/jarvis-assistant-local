@@ -13,7 +13,7 @@ Projet personnel réalisé pendant ma reconversion, pour pratiquer Docker, le r�
 
 Question météo posée au micro, de la touche jusqu'à la réponse vocale, en temps réel.
 
-https://github.com/user-attachments/assets/bcede449-7582-4c96-8fe8-53d374d21f88
+https://github.com/user-attachments/assets/8892b594-b41f-4f79-adb9-9d77cc9c89ff
 
 ## En bref
 
